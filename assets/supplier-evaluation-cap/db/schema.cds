@@ -21,3 +21,11 @@ entity ScorecardCriterion {
       CriterionScore: Decimal(5,2);
       WeightPercent : Decimal(5,2);
 }
+
+entity SupplierComment {
+  key ID          : UUID;
+      SupplierID  : String(10);
+      Author      : String(80);
+      CommentText : String(1000);
+      CreatedAt   : DateTime;
+}

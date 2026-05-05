@@ -50,7 +50,7 @@ module.exports = Object.assign(
   class SupplierEvaluationService extends cds.ApplicationService {
 
     async init() {
-      const { SupplierScorecards } = this.entities;
+      const { SupplierScorecards, SupplierComments } = this.entities;
 
       // Recompute suitability on every READ so values are always fresh
       this.after('READ', SupplierScorecards, (records) => {
@@ -88,6 +88,30 @@ module.exports = Object.assign(
         record.SuitabilityReason = reason;
 
         return record;
+      });
+
+      // addComment action — persists a free-text comment for a given supplier
+      this.on('addComment', async (req) => {
+        const { supplierID, author, commentText } = req.data;
+
+        if (!supplierID || !supplierID.trim())
+          return req.reject(400, 'supplierID is required');
+        if (!author || !author.trim())
+          return req.reject(400, 'author is required');
+        if (!commentText || !commentText.trim())
+          return req.reject(400, 'commentText is required');
+
+        const { randomUUID } = require('crypto');
+        const newComment = {
+          ID:          randomUUID(),
+          SupplierID:  supplierID.trim(),
+          Author:      author.trim(),
+          CommentText: commentText.trim(),
+          CreatedAt:   new Date().toISOString(),
+        };
+
+        await INSERT.into(SupplierComments).entries(newComment);
+        return newComment;
       });
 
       return super.init();

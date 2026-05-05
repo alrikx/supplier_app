@@ -92,5 +92,41 @@
       },
       "required": ["supplier_id", "material_id"]
     }
+  },
+  {
+    "name": "add_supplier_comment",
+    "description": "Record a free-text note or remark about a supplier and persist it in the CAP backend.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "description": "The supplier number to comment on, e.g. '1000001'."
+        },
+        "author": {
+          "type": "string",
+          "description": "Name or ID of the person leaving the comment."
+        },
+        "comment_text": {
+          "type": "string",
+          "description": "The comment body (max 1000 characters)."
+        }
+      },
+      "required": ["supplier_id", "author", "comment_text"]
+    }
+  },
+  {
+    "name": "get_supplier_comments",
+    "description": "Retrieve all previously recorded comments for a supplier from the CAP backend.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "description": "The supplier number whose comments to retrieve, e.g. '1000001'."
+        }
+      },
+      "required": ["supplier_id"]
+    }
   }
 ]

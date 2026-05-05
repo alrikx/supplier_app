@@ -10,7 +10,9 @@ from opentelemetry import trace
 from sap_cloud_sdk.agent_decorators import agent_config, agent_model, prompt_section
 
 from mcp_tools import get_mcp_tools
+from tools.add_supplier_comment import add_supplier_comment
 from tools.compute_suitability import compute_suitability
+from tools.get_supplier_comments import get_supplier_comments
 
 logger = logging.getLogger(__name__)
 tracer = trace.get_tracer(__name__)
@@ -59,6 +61,8 @@ You have access to the following tools:
 - get_evaluation_responses: retrieve qualitative evaluation responses and comments
 - get_purchasing_info_record: retrieve price conditions (net price) for a supplier/material
 - compute_suitability: compute the overall suitability rating from the three KPI scores
+- add_supplier_comment: record a free-text note or remark about a supplier in the system
+- get_supplier_comments: retrieve all previously recorded comments for a supplier
 
 When answering a question about a supplier:
 1. Always retrieve fresh data from the tools — never invent or estimate scores.
@@ -69,6 +73,12 @@ When answering a question about a supplier:
 6. Present the suitability rating prominently, then explain the supporting evidence.
 7. If data is unavailable for a supplier, say so clearly — do not guess.
 8. Do not recommend or reject a supplier without citing the specific scores and thresholds.
+
+When handling comment requests:
+- If the user wants to add / record / save a note or comment about a supplier, use add_supplier_comment.
+  Always confirm the supplier ID, author name, and comment text before calling the tool.
+- If the user asks to view / list / show existing comments for a supplier, use get_supplier_comments.
+- After successfully adding a comment, confirm to the user with the generated comment ID and timestamp.
 
 Scoring thresholds for reference:
 - Overall >= 75 → Recommended
@@ -124,7 +134,7 @@ class SampleAgent:
         if self._graph is None:
             tools = await get_mcp_tools()
             # Add the pure-Python suitability tool
-            tools = list(tools) + [compute_suitability]
+            tools = list(tools) + [compute_suitability, add_supplier_comment, get_supplier_comments]
             logger.info("Building graph with %d tool(s): %s", len(tools), [t.name for t in tools])
             self._graph = self._build_graph(tools)
         return self._graph
