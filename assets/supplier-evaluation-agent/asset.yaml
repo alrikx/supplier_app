@@ -1,0 +1,29 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+metadata:
+  name: supplier-evaluation-agent
+components:
+  - name: agent
+    buildPath: .
+    runtime: python
+    entrypoint: app/main.py
+    provides:
+      endpoints:
+        - path: /
+          port: 8000
+          protocol: http
+        - path: /.well-known/agent.json
+          port: 8000
+          protocol: http
+    port: 8000
+    healthProbe:
+      path: /.well-known/agent.json
+      port: 8000
+    requires:
+      - name: s4-supplier-eval-mcp-server
+        kind: mcp-server
+        ordId: com.sap.s4/s4-supplier-eval-mcp-server
+      - name: s4-inforecord-mcp-server
+        kind: mcp-server
+        ordId: com.sap.s4/s4-inforecord-mcp-server

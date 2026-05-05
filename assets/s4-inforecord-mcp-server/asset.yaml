@@ -1,0 +1,11 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+metadata:
+  name: s4-inforecord-mcp-server
+  ordId: com.sap.s4/s4-inforecord-mcp-server
+components:
+  - name: mcp-server
+    translationFile: s4-inforecord-mcp-server.translation.json
+    provides:
+      protocols: [mcp]

@@ -1,0 +1,126 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_SUPLR_EVAL_SCORECARD_SRV:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/s4-supplier-eval-mcp-server",
+    "title": "S/4HANA Supplier Evaluation MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server exposing S/4HANA supplier evaluation scorecard, operational score, and evaluation response APIs for AI-driven supplier assessment"
+  },
+  "tools": [
+    {
+      "name": "list_supplier_scorecard_purchaser_resp",
+      "title": "List Supplier Evaluation Scorecard Purchaser Responses",
+      "description": "Retrieve a list of supplier evaluation scorecard purchaser responses from S/4HANA. Use to get overall supplier evaluation scorecards.",
+      "openApiType": {
+        "path": "/A_SuplrEvalSccrdPurchaserResp",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: Supplier eq '1000001'"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return",
+            "value": "20"
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_supplier_scorecard_purchaser_resp_by_key",
+      "title": "Get Supplier Evaluation Scorecard by Key",
+      "description": "Retrieve a specific supplier evaluation scorecard purchaser response by its UUID from S/4HANA.",
+      "openApiType": {
+        "path": "/A_SuplrEvalSccrdPurchaserResp(guid'{SuplrEvalScorecardPtyUUID}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "SuplrEvalScorecardPtyUUID",
+            "description": "UUID of the supplier evaluation scorecard purchaser response"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_supplier_operational_scores",
+      "title": "List Supplier Operational Evaluation Scores",
+      "description": "Retrieve operational evaluation scores (delivery, quality, price) for suppliers from S/4HANA. Requires P_DisplayCurrency and P_DateFunction parameters.",
+      "openApiType": {
+        "path": "/A_SupplierOplScoresAV(P_DisplayCurrency='{P_DisplayCurrency}',P_DateFunction='{P_DateFunction}')/Results",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "P_DisplayCurrency",
+            "description": "Currency for display. Example: USD"
+          },
+          {
+            "name": "P_DateFunction",
+            "description": "Date function for score period. Example: CURRENT_YEAR"
+          },
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: Supplier eq '1000001'"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return",
+            "value": "20"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_supplier_eval_responses",
+      "title": "List Supplier Evaluation Responses",
+      "description": "Retrieve supplier evaluation responses (questionnaire answers and qualitative assessments) from S/4HANA.",
+      "openApiType": {
+        "path": "/A_SuplrEvalRspAppraiser",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: Supplier eq '1000001'"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return",
+            "value": "20"
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_supplier_eval_scorecard_sections",
+      "title": "List Supplier Evaluation Scorecard Sections",
+      "description": "Retrieve scorecard sections (evaluation criteria groups) from S/4HANA supplier evaluation scorecards.",
+      "openApiType": {
+        "path": "/A_SuplrEvalSccrdSection",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression to filter scorecard sections"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return",
+            "value": "20"
+          }
+        ]
+      }
+    }
+  ]
+}

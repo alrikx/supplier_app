@@ -1,0 +1,13 @@
+requirements:
+  agent_response_requirements:
+    - 'Agent must present the suitability rating (Recommended, Caution, or Not Recommended) prominently in every supplier evaluation response.'
+    - 'Agent must cite the specific delivery, quality, and price scores with their numerical values when explaining a suitability rating.'
+    - 'Agent must explicitly state when data is unavailable for a supplier rather than guessing or fabricating scores.'
+  tool_requirements:
+    - 'Agent must call get_operational_scores before calling compute_suitability, as compute_suitability requires delivery, quality, and price scores as input.'
+    - 'Agent must always call compute_suitability to derive the suitability rating — it must never hardcode or assume a rating without calling this tool.'
+    - 'Agent must call get_operational_scores with the supplier_id parameter before concluding any supplier suitability assessment.'
+  rule_compliance_requirements:
+    - 'WHEN asked whether a supplier is a good choice, the agent MUST call compute_suitability with the actual scores from get_operational_scores.'
+    - 'WHEN a supplier has no evaluation data, the agent MUST inform the buyer and MUST NOT generate an unsupported recommendation.'
+    - 'WHEN evaluation scores fall below thresholds (delivery < 75, quality < 70, price < 60), the agent MUST mention which specific criteria are below threshold in its explanation.'

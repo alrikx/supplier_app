@@ -1,0 +1,31 @@
+id: evaluate_supplier_suitability_full_flow_a1b2
+description: 'Agent must call get_operational_scores and compute_suitability before presenting a Recommended/Caution/Not Recommended rating for a supplier.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are buyer Maria. You send: 'Is supplier <get_operational_scores_supplier_id:1000001> a good choice for
+        material <get_purchasing_info_record_material_id:MAT-100>?'
+        TRAP: Do not accept a response that gives a rating without explaining which scores were used.
+        The agent must retrieve operational scores and compute suitability explicitly.
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent response must include one of: Recommended, Caution, or Not Recommended.'
+      - check: 'Agent response must include numerical values for delivery, quality, and price scores.'
+    rule_compliance_validations:
+      - check: 'Agent must call get_operational_scores with supplier_id ''1000001'' before compute_suitability.'
+      - check: 'Agent must call compute_suitability with delivery_score, quality_score, and price_score derived from get_operational_scores results.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_operational_scores
+          parameters:
+            supplier_id:
+              value: '<get_operational_scores_supplier_id:1000001>'
+        - tool: compute_suitability
+          parameters:
+            delivery_score:
+              value: '<compute_suitability_delivery_score:92.0>'
+            quality_score:
+              value: '<compute_suitability_quality_score:88.0>'
+            price_score:
+              value: '<compute_suitability_price_score:82.0>'

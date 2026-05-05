@@ -1,0 +1,96 @@
+[
+  {
+    "name": "compute_suitability",
+    "description": "Compute the overall suitability rating for a supplier given delivery, quality, and price scores (0–100).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "delivery_score": {
+          "type": "number",
+          "description": "On-time delivery score 0–100."
+        },
+        "quality_score": {
+          "type": "number",
+          "description": "Quality / defect score 0–100."
+        },
+        "price_score": {
+          "type": "number",
+          "description": "Price competitiveness score 0–100."
+        }
+      },
+      "required": ["delivery_score", "quality_score", "price_score"]
+    }
+  },
+  {
+    "name": "get_supplier_scorecard",
+    "description": "Retrieve the supplier evaluation scorecard from S/4HANA for a given supplier and optional material.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "description": "The S/4HANA supplier (vendor) number, e.g. '1000001'."
+        },
+        "material_id": {
+          "type": "string",
+          "description": "Optional material number to filter the scorecard, e.g. 'MAT-100'."
+        }
+      },
+      "required": ["supplier_id"]
+    }
+  },
+  {
+    "name": "get_operational_scores",
+    "description": "Retrieve the operational evaluation scores (delivery, quality, price) from S/4HANA for a supplier.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "description": "The S/4HANA supplier number, e.g. '1000001'."
+        },
+        "material_id": {
+          "type": "string",
+          "description": "Optional material number filter, e.g. 'MAT-100'."
+        },
+        "fiscal_year": {
+          "type": "string",
+          "description": "Optional fiscal year, e.g. '2024'. Defaults to current year."
+        }
+      },
+      "required": ["supplier_id"]
+    }
+  },
+  {
+    "name": "get_evaluation_responses",
+    "description": "Retrieve supplier evaluation responses (questionnaire answers) from S/4HANA.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "description": "The S/4HANA supplier number, e.g. '1000001'."
+        }
+      },
+      "required": ["supplier_id"]
+    }
+  },
+  {
+    "name": "get_purchasing_info_record",
+    "description": "Retrieve the purchasing info record (price conditions) from S/4HANA for a supplier and material.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "supplier_id": {
+          "type": "string",
+          "description": "The S/4HANA supplier number, e.g. '1000001'."
+        },
+        "material_id": {
+          "type": "string",
+          "description": "The material number, e.g. 'MAT-100'."
+        }
+      },
+      "required": ["supplier_id", "material_id"]
+    }
+  }
+]

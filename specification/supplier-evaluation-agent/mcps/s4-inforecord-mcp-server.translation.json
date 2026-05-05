@@ -1,0 +1,58 @@
+{
+  "mcpTranslationVersion": "0.1",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_INFORECORD_PROCESS_SRV:v1",
+    "type": "openapi-v3"
+  },
+  "serverInfo": {
+    "name": "com.sap.s4/s4-inforecord-mcp-server",
+    "title": "S/4HANA Purchasing Info Record MCP Server",
+    "version": "1.0.0",
+    "description": "MCP server exposing the S/4HANA Purchasing Info Record API for retrieving price conditions per supplier and material"
+  },
+  "tools": [
+    {
+      "name": "list_purchasing_info_records",
+      "title": "List Purchasing Info Records",
+      "description": "Retrieve a list of purchasing info records (price conditions) from S/4HANA. Use to get net price, currency, and validity for a supplier/material combination.",
+      "openApiType": {
+        "path": "/A_PurchasingInfoRecord",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "$filter",
+            "description": "OData filter expression. Example: Supplier eq '1000001' and Material eq 'MAT-100'"
+          },
+          {
+            "name": "$top",
+            "description": "Maximum number of records to return",
+            "value": "10"
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return. Example: PurchasingInfoRecord,Supplier,Material,NetPriceAmount,DocumentCurrency"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_purchasing_info_record_by_key",
+      "title": "Get Purchasing Info Record by Key",
+      "description": "Retrieve a specific purchasing info record from S/4HANA by its record number.",
+      "openApiType": {
+        "path": "/A_PurchasingInfoRecord('{PurchasingInfoRecord}')",
+        "method": "get",
+        "parameters": [
+          {
+            "name": "PurchasingInfoRecord",
+            "description": "The purchasing info record number (18-digit key)"
+          },
+          {
+            "name": "$select",
+            "description": "Comma-separated list of fields to return"
+          }
+        ]
+      }
+    }
+  ]
+}

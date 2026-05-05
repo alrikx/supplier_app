@@ -1,0 +1,8 @@
+SupplierID,MaterialID,SupplierName,DeliveryScore,QualityScore,PriceScore,OverallScore,SuitabilityRating,SuitabilityReason,LastUpdated
+1000001,MAT-100,Alpha Supplies GmbH,92.00,88.00,82.00,88.50,Recommended,All KPIs exceed thresholds,2025-03-01T00:00:00Z
+1000002,MAT-100,Beta Components Ltd,78.00,72.00,65.00,73.55,Caution,Price score is below 60 threshold,2025-03-01T00:00:00Z
+1000003,MAT-200,Gamma Parts AG,55.00,60.00,50.00,55.25,Not Recommended,Delivery score below 75; Quality score below 70; Price score below 60,2025-03-01T00:00:00Z
+1000004,MAT-200,Delta Logistics SA,88.00,80.00,75.00,82.45,Recommended,All KPIs exceed thresholds,2025-03-01T00:00:00Z
+1000005,MAT-300,Epsilon Manufacturing,70.00,65.00,58.00,65.05,Caution,Delivery score below 75; Quality score below 70; Price score below 60,2025-03-01T00:00:00Z
+1000006,MAT-300,Zeta Metals Inc,95.00,91.00,88.00,92.05,Recommended,All KPIs exceed thresholds,2025-03-01T00:00:00Z
+1000001,MAT-200,Alpha Supplies GmbH,76.00,68.00,72.00,72.10,Caution,Quality score below 70,2025-03-01T00:00:00Z

@@ -1,0 +1,124 @@
+<mvc:View
+  controllerName="sap.suppliereval.ui.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    title="{i18n>appTitle}"
+    showHeader="true">
+
+    <subHeader>
+      <Bar>
+        <contentLeft>
+          <SearchField
+            id="supplierSearch"
+            placeholder="{i18n>searchPlaceholder}"
+            width="20rem"
+            search=".onSearch"
+            liveChange=".onSearchLive" />
+          <Input
+            id="materialInput"
+            placeholder="{i18n>materialPlaceholder}"
+            width="12rem"
+            submit=".onSearch" />
+          <Button
+            text="{i18n>searchButton}"
+            type="Emphasized"
+            press=".onSearch" />
+          <Button
+            text="{i18n>clearButton}"
+            press=".onClear" />
+        </contentLeft>
+      </Bar>
+    </subHeader>
+
+    <content>
+      <VBox class="sapUiMediumMargin">
+
+        <MessageStrip
+          id="noResultsStrip"
+          text="{i18n>noResults}"
+          type="Information"
+          showIcon="true"
+          visible="false"
+          class="sapUiSmallMarginBottom" />
+
+        <Table
+          id="supplierTable"
+          items="{
+            path: '/SupplierScorecards',
+            parameters: { $orderby: 'OverallScore desc' }
+          }"
+          growing="true"
+          growingThreshold="20"
+          noDataText="{i18n>tableNoData}"
+          itemPress=".onSupplierPress"
+          mode="SingleSelectMaster">
+
+          <headerToolbar>
+            <OverflowToolbar>
+              <Title text="{i18n>supplierListTitle}" level="H3" />
+              <ToolbarSpacer />
+              <Label text="{= ${/SupplierScorecards/$count} + ' ' + ${i18n>suppliers}}" />
+            </OverflowToolbar>
+          </headerToolbar>
+
+          <columns>
+            <Column width="10rem">
+              <Text text="{i18n>colSupplierID}" />
+            </Column>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+              <Text text="{i18n>colSupplierName}" />
+            </Column>
+            <Column width="7rem" hAlign="Center">
+              <Text text="{i18n>colMaterial}" />
+            </Column>
+            <Column width="6rem" hAlign="Center">
+              <Text text="{i18n>colOverallScore}" />
+            </Column>
+            <Column width="10rem" hAlign="Center">
+              <Text text="{i18n>colSuitability}" />
+            </Column>
+          </columns>
+
+          <items>
+            <ColumnListItem type="Navigation" press=".onSupplierPress">
+              <cells>
+                <Text text="{SupplierID}" />
+                <Text text="{SupplierName}" />
+                <Text text="{MaterialID}" />
+                <ObjectNumber
+                  number="{
+                    path: 'OverallScore',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { decimals: 1 }
+                  }"
+                  state="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingState'
+                  }" />
+                <ObjectStatus
+                  text="{SuitabilityRating}"
+                  state="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingState'
+                  }"
+                  icon="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingIcon'
+                  }" />
+              </cells>
+            </ColumnListItem>
+          </items>
+
+        </Table>
+
+      </VBox>
+    </content>
+
+  </Page>
+
+</mvc:View>

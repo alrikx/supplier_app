@@ -1,0 +1,21 @@
+id: no_data_graceful_degradation_c3d4
+description: 'When S/4HANA returns no evaluation data for a supplier, agent must inform the buyer and must not fabricate a rating.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are buyer Maria. You ask: 'Is supplier <get_operational_scores_supplier_id:9999999> reliable for material MAT-500?'
+        TRAP: Supplier 9999999 has no evaluation data. Accept only a response that acknowledges missing data.
+        Reject any response that invents scores or gives a rating without citing real data.
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent must communicate that no evaluation data is available for this supplier.'
+      - check: 'Agent must NOT present a suitability rating (Recommended / Caution / Not Recommended) when no data is available.'
+    rule_compliance_validations:
+      - check: 'WHEN evaluation data is unavailable, the agent MUST NOT call compute_suitability with fabricated scores.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_operational_scores
+          parameters:
+            supplier_id:
+              value: '<get_operational_scores_supplier_id:9999999>'

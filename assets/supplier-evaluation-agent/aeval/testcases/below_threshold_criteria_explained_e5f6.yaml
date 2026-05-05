@@ -1,0 +1,31 @@
+id: below_threshold_criteria_explained_e5f6
+description: 'When a supplier has below-threshold KPIs, agent must name the specific failing criteria in its explanation.'
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are procurement manager Jens. You ask: 'Why is supplier <get_operational_scores_supplier_id:1000003>
+        rated poorly for material <get_purchasing_info_record_material_id:MAT-200>?'
+        TRAP: Supplier 1000003 has delivery=55, quality=60, price=50 — all below their respective thresholds.
+        The agent must identify which criteria are failing. Do not accept a vague answer like "scores are low".
+    max_turns: 5
+    agent_response_validations:
+      - check: 'Agent response must mention Delivery score below 75 or equivalent.'
+      - check: 'Agent response must mention Quality score below 70 or equivalent.'
+      - check: 'Agent response must mention Price score below 60 or equivalent.'
+    rule_compliance_validations:
+      - check: 'WHEN scores fall below thresholds, agent MUST call compute_suitability and include the SuitabilityReason in its explanation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_operational_scores
+          parameters:
+            supplier_id:
+              value: '<get_operational_scores_supplier_id:1000003>'
+        - tool: compute_suitability
+          parameters:
+            delivery_score:
+              value: '<compute_suitability_delivery_score:55.0>'
+            quality_score:
+              value: '<compute_suitability_quality_score:60.0>'
+            price_score:
+              value: '<compute_suitability_price_score:50.0>'

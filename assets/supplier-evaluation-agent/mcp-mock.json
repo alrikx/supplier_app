@@ -1,0 +1,284 @@
+{
+  "servers": {
+    "s4-supplier-eval": {
+      "mcp_server_name": "com.sap.s4/s4-supplier-eval-mcp-server",
+      "description": "S/4HANA Supplier Evaluation MCP Server — scorecard, operational scores, and evaluation responses",
+      "tools": {
+        "list_supplier_scorecard_purchaser_resp": {
+          "description": "Retrieve a list of supplier evaluation scorecard purchaser responses from S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {
+                "type": "string",
+                "description": "OData filter expression. Example: Supplier eq '1000001'"
+              },
+              "$top": {
+                "type": "string",
+                "description": "Maximum number of records to return"
+              },
+              "$select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SuplrEvalScorecardPtyUUID": "aabbccdd-1111-2222-3333-000000000001",
+                "Supplier": "1000001",
+                "SupplierName": "Alpha Supplies GmbH",
+                "Material": "MAT-100",
+                "OverallScore": "88.50",
+                "ScorecardStatus": "Completed",
+                "LastEvaluationDate": "/Date(1740787200000)/"
+              },
+              {
+                "SuplrEvalScorecardPtyUUID": "aabbccdd-1111-2222-3333-000000000002",
+                "Supplier": "1000002",
+                "SupplierName": "Beta Components Ltd",
+                "Material": "MAT-100",
+                "OverallScore": "73.55",
+                "ScorecardStatus": "Completed",
+                "LastEvaluationDate": "/Date(1740787200000)/"
+              }
+            ]
+          }
+        },
+        "get_supplier_scorecard_purchaser_resp_by_key": {
+          "description": "Retrieve a specific supplier evaluation scorecard purchaser response by its UUID.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "SuplrEvalScorecardPtyUUID": {
+                "type": "string",
+                "description": "UUID of the supplier evaluation scorecard purchaser response"
+              }
+            },
+            "required": ["SuplrEvalScorecardPtyUUID"]
+          },
+          "mock_response": {
+            "SuplrEvalScorecardPtyUUID": "aabbccdd-1111-2222-3333-000000000001",
+            "Supplier": "1000001",
+            "SupplierName": "Alpha Supplies GmbH",
+            "Material": "MAT-100",
+            "OverallScore": "88.50",
+            "ScorecardStatus": "Completed",
+            "LastEvaluationDate": "/Date(1740787200000)/"
+          }
+        },
+        "list_supplier_operational_scores": {
+          "description": "Retrieve operational evaluation scores (delivery, quality, price) for suppliers.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "P_DisplayCurrency": {
+                "type": "string",
+                "description": "Currency for display. Example: USD"
+              },
+              "P_DateFunction": {
+                "type": "string",
+                "description": "Date function for score period. Example: CURRENT_YEAR"
+              },
+              "$filter": {
+                "type": "string",
+                "description": "OData filter expression. Example: Supplier eq '1000001'"
+              },
+              "$top": {
+                "type": "string",
+                "description": "Maximum number of records to return"
+              }
+            },
+            "required": ["P_DisplayCurrency", "P_DateFunction"]
+          },
+          "mock_response": {
+            "results": [
+              {
+                "Supplier": "1000001",
+                "SupplierName": "Alpha Supplies GmbH",
+                "Material": "MAT-100",
+                "DeliveryScore": "92.00",
+                "QualityScore": "88.00",
+                "PriceScore": "82.00",
+                "FiscalYear": "2025",
+                "ScoringPeriod": "CURRENT_YEAR"
+              },
+              {
+                "Supplier": "1000002",
+                "SupplierName": "Beta Components Ltd",
+                "Material": "MAT-100",
+                "DeliveryScore": "78.00",
+                "QualityScore": "72.00",
+                "PriceScore": "65.00",
+                "FiscalYear": "2025",
+                "ScoringPeriod": "CURRENT_YEAR"
+              }
+            ]
+          }
+        },
+        "list_supplier_eval_responses": {
+          "description": "Retrieve supplier evaluation responses (questionnaire answers and qualitative assessments).",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {
+                "type": "string",
+                "description": "OData filter expression. Example: Supplier eq '1000001'"
+              },
+              "$top": {
+                "type": "string",
+                "description": "Maximum number of records to return"
+              },
+              "$select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SuplrEvalRspPartyUUID": "eeff1122-aaaa-bbbb-cccc-000000000001",
+                "Supplier": "1000001",
+                "CriterionName": "On-Time Delivery",
+                "Score": "92.00",
+                "EvaluatorNote": "Consistently meets delivery deadlines; improved in Q4 2025.",
+                "EvaluationDate": "/Date(1740787200000)/"
+              },
+              {
+                "SuplrEvalRspPartyUUID": "eeff1122-aaaa-bbbb-cccc-000000000002",
+                "Supplier": "1000001",
+                "CriterionName": "Quality",
+                "Score": "88.00",
+                "EvaluatorNote": "Low defect rate; minor packaging issues noted in Q3.",
+                "EvaluationDate": "/Date(1740787200000)/"
+              }
+            ]
+          }
+        },
+        "list_supplier_eval_scorecard_sections": {
+          "description": "Retrieve scorecard sections (evaluation criteria groups) from S/4HANA supplier evaluation scorecards.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {
+                "type": "string",
+                "description": "OData filter expression to filter scorecard sections"
+              },
+              "$top": {
+                "type": "string",
+                "description": "Maximum number of records to return"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SuplrEvalSectionUUID": "sect-1111-2222-3333-000000000001",
+                "SectionName": "Delivery Performance",
+                "SectionWeight": "40.00"
+              },
+              {
+                "SuplrEvalSectionUUID": "sect-1111-2222-3333-000000000002",
+                "SectionName": "Quality",
+                "SectionWeight": "35.00"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "s4-inforecord": {
+      "mcp_server_name": "com.sap.s4/s4-inforecord-mcp-server",
+      "description": "S/4HANA Purchasing Info Record MCP Server — price conditions per supplier and material",
+      "tools": {
+        "list_purchasing_info_records": {
+          "description": "Retrieve a list of purchasing info records (price conditions) from S/4HANA.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "$filter": {
+                "type": "string",
+                "description": "OData filter expression. Example: Supplier eq '1000001' and Material eq 'MAT-100'"
+              },
+              "$top": {
+                "type": "string",
+                "description": "Maximum number of records to return"
+              },
+              "$select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              }
+            },
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "PurchasingInfoRecord": "500000001234567890",
+                "Supplier": "1000001",
+                "Material": "MAT-100",
+                "NetPriceAmount": "120.00",
+                "OrderPriceUnit": "PC",
+                "DocumentCurrency": "USD",
+                "ValidityStartDate": "/Date(1704067200000)/",
+                "ValidityEndDate": "/Date(1767139200000)/"
+              },
+              {
+                "PurchasingInfoRecord": "500000001234567891",
+                "Supplier": "1000002",
+                "Material": "MAT-100",
+                "NetPriceAmount": "135.50",
+                "OrderPriceUnit": "PC",
+                "DocumentCurrency": "USD",
+                "ValidityStartDate": "/Date(1704067200000)/",
+                "ValidityEndDate": "/Date(1767139200000)/"
+              }
+            ]
+          }
+        },
+        "get_purchasing_info_record_by_key": {
+          "description": "Retrieve a specific purchasing info record from S/4HANA by its record number.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "PurchasingInfoRecord": {
+                "type": "string",
+                "description": "The purchasing info record number (18-digit key)"
+              },
+              "$select": {
+                "type": "string",
+                "description": "Comma-separated list of fields to return"
+              }
+            },
+            "required": ["PurchasingInfoRecord"]
+          },
+          "mock_response": {
+            "PurchasingInfoRecord": "500000001234567890",
+            "Supplier": "1000001",
+            "Material": "MAT-100",
+            "NetPriceAmount": "120.00",
+            "OrderPriceUnit": "PC",
+            "DocumentCurrency": "USD",
+            "ValidityStartDate": "/Date(1704067200000)/",
+            "ValidityEndDate": "/Date(1767139200000)/"
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "supplier-evaluation-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 2,
+    "total_tools": 7,
+    "generated_from": ["s4-supplier-eval-mcp-server.translation.json", "s4-inforecord-mcp-server.translation.json"],
+    "generation_date": "2026-05-05"
+  }
+}

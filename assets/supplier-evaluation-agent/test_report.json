@@ -1,0 +1,133 @@
+{
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "score": 100.0
+  },
+  "sections": [
+    {
+      "name": "Structure Tests",
+      "marker": "structure",
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_agent_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_app_directory_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_requirements_txt_exists",
+          "outcome": "passed",
+          "duration": 0.0002
+        }
+      ]
+    },
+    {
+      "name": "Server Tests",
+      "marker": "server",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "score": 0.0,
+      "tests": []
+    },
+    {
+      "name": "Agent Tests",
+      "marker": "agent_tests",
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_agent_invoke_returns_suitability_rating",
+          "outcome": "passed",
+          "duration": 5.5716
+        },
+        {
+          "name": "test_recommended_all_high",
+          "outcome": "passed",
+          "duration": 0.0011
+        },
+        {
+          "name": "test_caution_mid_range",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_not_recommended_all_low",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_reason_mentions_all_three_failing_criteria",
+          "outcome": "passed",
+          "duration": 0.0006
+        },
+        {
+          "name": "test_reason_all_kpis_pass",
+          "outcome": "passed",
+          "duration": 0.0006
+        },
+        {
+          "name": "test_overall_score_boundary_recommended",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_get_evaluation_responses_returns_list",
+          "outcome": "passed",
+          "duration": 0.0065
+        },
+        {
+          "name": "test_get_evaluation_responses_items_have_required_fields",
+          "outcome": "passed",
+          "duration": 0.006
+        },
+        {
+          "name": "test_get_operational_scores_returns_all_kpis",
+          "outcome": "passed",
+          "duration": 0.0069
+        },
+        {
+          "name": "test_get_operational_scores_supplier_id_preserved",
+          "outcome": "passed",
+          "duration": 0.0059
+        },
+        {
+          "name": "test_get_purchasing_info_record_returns_required_fields",
+          "outcome": "passed",
+          "duration": 0.0061
+        },
+        {
+          "name": "test_get_purchasing_info_record_supplier_id_preserved",
+          "outcome": "passed",
+          "duration": 0.006
+        },
+        {
+          "name": "test_get_supplier_scorecard_returns_required_fields",
+          "outcome": "passed",
+          "duration": 0.0065
+        },
+        {
+          "name": "test_get_supplier_scorecard_supplier_id_in_result",
+          "outcome": "passed",
+          "duration": 0.0058
+        }
+      ],
+      "coverage": 44.69
+    }
+  ]
+}

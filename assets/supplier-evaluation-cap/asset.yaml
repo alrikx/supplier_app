@@ -1,0 +1,22 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: cap-application
+metadata:
+  name: supplier-evaluation-cap
+components:
+  - name: cap-app
+    buildPath: .
+    runtime: nodejs
+    entrypoint: npm run start
+    provides:
+      endpoints:
+        - path: /supplier-evaluation
+          port: 4004
+          protocol: http
+        - path: /
+          port: 4004
+          protocol: http
+    port: 4004
+    healthProbe:
+      path: /supplier-evaluation
+      port: 4004

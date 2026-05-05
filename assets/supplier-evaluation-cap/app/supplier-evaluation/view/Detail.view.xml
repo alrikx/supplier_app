@@ -1,0 +1,319 @@
+<mvc:View
+  controllerName="sap.suppliereval.ui.controller.Detail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:core="sap.ui.core"
+  displayBlock="true">
+
+  <Page
+    id="detailPage"
+    title="{i18n>detailTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    busyIndicatorDelay="0">
+
+    <content>
+      <VBox class="sapUiMediumMargin">
+
+        <!-- ============================================================
+             SUITABILITY INDICATOR
+             ============================================================ -->
+        <Panel
+          headerText="{i18n>suitabilityPanel}"
+          expandable="false"
+          class="sapUiSmallMarginBottom">
+          <content>
+            <VBox class="sapUiSmallMargin">
+
+              <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                <core:Icon
+                  id="suitabilityIcon"
+                  src="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingIcon'
+                  }"
+                  size="2rem"
+                  color="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingIconColor'
+                  }"
+                  class="sapUiSmallMarginEnd" />
+                <ObjectStatus
+                  id="suitabilityStatus"
+                  title="{i18n>overallRating}"
+                  text="{SuitabilityRating}"
+                  state="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingState'
+                  }"
+                  inverted="true" />
+                <ToolbarSpacer />
+                <ObjectNumber
+                  number="{
+                    path: 'OverallScore',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { decimals: 1 }
+                  }"
+                  numberUnit="/100"
+                  state="{
+                    path: 'SuitabilityRating',
+                    formatter: '.formatRatingState'
+                  }"
+                  emphasized="true" />
+              </HBox>
+
+              <MessageStrip
+                id="suitabilityReasonStrip"
+                text="{SuitabilityReason}"
+                type="{
+                  path: 'SuitabilityRating',
+                  formatter: '.formatRatingMessageType'
+                }"
+                showIcon="true"
+                visible="{= !!${SuitabilityReason}}" />
+
+            </VBox>
+          </content>
+        </Panel>
+
+        <!-- ============================================================
+             KPI TILES
+             ============================================================ -->
+        <Panel
+          headerText="{i18n>kpiPanel}"
+          expandable="false"
+          class="sapUiSmallMarginBottom">
+          <content>
+            <HBox
+              wrap="Wrap"
+              class="sapUiSmallMargin"
+              justifyContent="SpaceAround">
+
+              <!-- Delivery KPI -->
+              <VBox
+                alignItems="Center"
+                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                width="10rem">
+                <core:Icon
+                  src="sap-icon://shipping-status"
+                  size="2.5rem"
+                  color="{
+                    path: 'DeliveryScore',
+                    formatter: '.formatKpiColor'
+                  }"
+                  class="sapUiSmallMarginBottom" />
+                <ObjectNumber
+                  number="{
+                    path: 'DeliveryScore',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { decimals: 1 }
+                  }"
+                  numberUnit="/100"
+                  state="{
+                    path: 'DeliveryScore',
+                    formatter: '.formatDeliveryState'
+                  }"
+                  emphasized="true" />
+                <Label text="{i18n>deliveryScore}" design="Bold" class="sapUiTinyMarginTop" />
+                <Text
+                  text="{i18n>deliveryWeight}"
+                  class="sapUiSmallMarginTop" />
+              </VBox>
+
+              <!-- Quality KPI -->
+              <VBox
+                alignItems="Center"
+                class="sapUiSmallMarginEnd sapUiSmallMarginBottom"
+                width="10rem">
+                <core:Icon
+                  src="sap-icon://quality-issue"
+                  size="2.5rem"
+                  color="{
+                    path: 'QualityScore',
+                    formatter: '.formatQualityColor'
+                  }"
+                  class="sapUiSmallMarginBottom" />
+                <ObjectNumber
+                  number="{
+                    path: 'QualityScore',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { decimals: 1 }
+                  }"
+                  numberUnit="/100"
+                  state="{
+                    path: 'QualityScore',
+                    formatter: '.formatQualityState'
+                  }"
+                  emphasized="true" />
+                <Label text="{i18n>qualityScore}" design="Bold" class="sapUiTinyMarginTop" />
+                <Text
+                  text="{i18n>qualityWeight}"
+                  class="sapUiSmallMarginTop" />
+              </VBox>
+
+              <!-- Price KPI -->
+              <VBox
+                alignItems="Center"
+                class="sapUiSmallMarginBottom"
+                width="10rem">
+                <core:Icon
+                  src="sap-icon://money-bills"
+                  size="2.5rem"
+                  color="{
+                    path: 'PriceScore',
+                    formatter: '.formatPriceColor'
+                  }"
+                  class="sapUiSmallMarginBottom" />
+                <ObjectNumber
+                  number="{
+                    path: 'PriceScore',
+                    type: 'sap.ui.model.type.Float',
+                    formatOptions: { decimals: 1 }
+                  }"
+                  numberUnit="/100"
+                  state="{
+                    path: 'PriceScore',
+                    formatter: '.formatPriceState'
+                  }"
+                  emphasized="true" />
+                <Label text="{i18n>priceScore}" design="Bold" class="sapUiTinyMarginTop" />
+                <Text
+                  text="{i18n>priceWeight}"
+                  class="sapUiSmallMarginTop" />
+              </VBox>
+
+            </HBox>
+          </content>
+        </Panel>
+
+        <!-- ============================================================
+             SUPPLIER INFO
+             ============================================================ -->
+        <Panel
+          headerText="{i18n>supplierInfoPanel}"
+          expandable="true"
+          expanded="false"
+          class="sapUiSmallMarginBottom">
+          <content>
+            <f:SimpleForm
+              editable="false"
+              layout="ResponsiveGridLayout"
+              class="sapUiSmallMargin">
+              <f:content>
+                <Label text="{i18n>colSupplierID}" />
+                <Text text="{SupplierID}" />
+                <Label text="{i18n>colSupplierName}" />
+                <Text text="{SupplierName}" />
+                <Label text="{i18n>colMaterial}" />
+                <Text text="{MaterialID}" />
+                <Label text="{i18n>lastUpdated}" />
+                <Text text="{
+                  path: 'LastUpdated',
+                  type: 'sap.ui.model.type.DateTime',
+                  formatOptions: { style: 'medium' }
+                }" />
+              </f:content>
+            </f:SimpleForm>
+          </content>
+        </Panel>
+
+        <!-- ============================================================
+             CRITERIA TABLE
+             ============================================================ -->
+        <Panel
+          headerText="{i18n>criteriaPanel}"
+          expandable="true"
+          expanded="true"
+          class="sapUiSmallMarginBottom">
+          <content>
+            <Table
+              id="criteriaTable"
+              items="{criteriaModel>/}"
+              noDataText="{i18n>criteriaNoData}">
+              <columns>
+                <Column>
+                  <Text text="{i18n>criterionName}" />
+                </Column>
+                <Column width="8rem" hAlign="End">
+                  <Text text="{i18n>criterionScore}" />
+                </Column>
+                <Column width="8rem" hAlign="End">
+                  <Text text="{i18n>criterionWeight}" />
+                </Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{criteriaModel>CriterionName}" />
+                    <ObjectNumber
+                      number="{
+                        path: 'criteriaModel>CriterionScore',
+                        type: 'sap.ui.model.type.Float',
+                        formatOptions: { decimals: 1 }
+                      }"
+                      numberUnit="/100" />
+                    <Text text="{criteriaModel>WeightPercent}%" />
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </content>
+        </Panel>
+
+        <!-- ============================================================
+             AI ASSISTANT PANEL
+             ============================================================ -->
+        <Panel
+          id="aiPanel"
+          headerText="{i18n>aiPanelTitle}"
+          expandable="true"
+          expanded="true"
+          class="sapUiSmallMarginBottom">
+          <content>
+            <VBox class="sapUiSmallMargin">
+
+              <!-- Chat history -->
+              <VBox id="chatHistory" class="sapUiSmallMarginBottom" />
+
+              <!-- Input area -->
+              <HBox alignItems="End">
+                <TextArea
+                  id="questionInput"
+                  placeholder="{i18n>aiPlaceholder}"
+                  width="100%"
+                  rows="2"
+                  growing="true"
+                  class="sapUiSmallMarginEnd" />
+                <VBox>
+                  <Button
+                    id="askButton"
+                    text="{i18n>askButton}"
+                    type="Emphasized"
+                    press=".onAskAgent"
+                    enabled="true" />
+                  <Button
+                    text="{i18n>clearChatButton}"
+                    press=".onClearChat"
+                    class="sapUiTinyMarginTop" />
+                </VBox>
+              </HBox>
+
+              <!-- Busy indicator -->
+              <BusyIndicator
+                id="agentBusy"
+                visible="false"
+                size="Auto"
+                class="sapUiSmallMarginTop" />
+
+            </VBox>
+          </content>
+        </Panel>
+
+      </VBox>
+    </content>
+
+  </Page>
+
+</mvc:View>

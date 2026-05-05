@@ -1,0 +1,13 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: supplier-evaluation-app
+  version: "1.0.0"
+  description: "Supplier evaluation app for material purchasing — SAPUI5 dashboard with AI assistant"
+
+assets:
+  - ref: ./assets/supplier-evaluation-cap/asset.yaml
+  - ref: ./assets/supplier-evaluation-agent/asset.yaml
+  - ref: ./assets/s4-supplier-eval-mcp-server/asset.yaml
+  - ref: ./assets/s4-inforecord-mcp-server/asset.yaml
